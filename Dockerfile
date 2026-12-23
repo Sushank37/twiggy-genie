@@ -26,6 +26,8 @@ COPY --from=production /app/node_modules ./node_modules
 COPY --from=build /generated ./node_modules/.prisma
 COPY --from=build /app/dist/server.js ./dist/server.js
 COPY --from=build /app/apps/web/dist ./apps/web/dist
+# Vite preserves the checkout's mode on public images and licenses.
+RUN chmod -R a+rX ./apps/web/dist && test -s ./apps/web/dist/twiggy.svg
 COPY package.json ./
 USER node
 RUN node --input-type=module -e "import '@modelcontextprotocol/client'; import {PrismaClient} from '@prisma/client'; import {hash,verify} from '@node-rs/argon2'; new PrismaClient(); if(!await verify(await hash('build-test'),'build-test')) process.exit(1)"
