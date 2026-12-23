@@ -1,0 +1,332 @@
+.voice-buttons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  flex: none;
+}
+.voice-buttons button,
+.read-reply,
+.voice-top button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.voice-buttons .voice-mic,
+.voice-buttons .voice-mic:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.voice-buttons .voice-mic:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.composer .pref {
+  max-width: calc(100% - 160px);
+  overflow-wrap: anywhere;
+}
+.read-reply {
+  margin-left: 4px;
+  flex: none;
+}
+.voice-sheet {
+  width: min(450px, 94vw);
+  max-height: 94dvh;
+  border-radius: 28px;
+  padding: 0;
+  overflow: auto;
+}
+.voice-sheet::backdrop {
+  background: #20170988;
+  backdrop-filter: blur(5px);
+}
+.voice-top,
+.voice-top span,
+.v-indicator,
+.voice-options label,
+.voice-lang,
+.v-pair,
+.v-privacy,
+.v-wave {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.voice-top {
+  padding: 13px 16px 0 24px;
+  justify-content: space-between;
+}
+.voice-top span {
+  font-family: var(--head);
+  color: var(--accent);
+  font-weight: 750;
+}
+.voice-inner,
+.voice-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.voice-inner {
+  padding: 5px 30px 22px;
+  text-align: center;
+}
+.voice-inner h2 {
+  font-size: 1.56rem;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.voice-inner p {
+  color: var(--muted);
+  font-size: 0.97rem;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.voice-inner small {
+  line-height: 1.45;
+}
+.voice-inner button {
+  min-height: 46px;
+  border-radius: 15px;
+}
+.voice-inner .primary {
+  font-size: 1rem;
+  min-height: 50px;
+}
+.voice-face {
+  margin: 9px auto 13px;
+  width: 126px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tint);
+  position: relative;
+}
+.voice-face .mascot {
+  width: 126px;
+  margin: 0;
+}
+.voice-face.on::before,
+.voice-face.on::after {
+  position: absolute;
+  content: "";
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--fire);
+  animation: v-ring 1.85s ease-out infinite;
+}
+.voice-face.on::after {
+  animation-delay: -0.925s;
+}
+@keyframes v-ring {
+  from {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.29);
+  }
+}
+.voice-lang,
+.voice-options label {
+  justify-content: space-between;
+  font-weight: 600;
+  text-align: left;
+  font-size: 0.91rem;
+}
+.voice-lang select,
+.voice-options select {
+  max-width: 57%;
+  min-width: 0;
+  min-height: 44px;
+  background: var(--rail);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.voice-options label {
+  min-height: 44px;
+}
+.voice-options input {
+  accent-color: var(--accent);
+  margin-left: auto;
+  max-width: 55%;
+}
+.voice-options input[type="checkbox"] {
+  height: 22px;
+  width: 22px;
+}
+.voice-options small {
+  text-align: left;
+}
+.v-privacy,
+.v-decision,
+.v-edit,
+.voice-inner .v-error {
+  background: var(--rail);
+  padding: 13px 15px;
+  text-align: left;
+  border-radius: 16px;
+}
+.v-privacy svg {
+  color: var(--green);
+  flex: none;
+}
+.v-decision {
+  background: var(--tint);
+}
+.v-decision strong {
+  font-size: 1.25rem;
+}
+.v-edit {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+  border: 1px solid var(--line);
+}
+.v-edit:focus-within {
+  border-color: var(--accent);
+}
+.v-edit textarea {
+  margin: 6px 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 1.12rem;
+}
+.v-pair button {
+  flex: 1;
+  padding-inline: 4px;
+}
+.v-indicator {
+  justify-self: center;
+  color: var(--accent);
+  font-size: 0.91rem;
+  font-weight: 650;
+}
+.v-indicator i {
+  background: var(--fire);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.v-wave {
+  justify-content: center;
+  height: 48px;
+  gap: 5px;
+}
+.v-wave i {
+  background: var(--fire);
+  width: 5px;
+  height: 100%;
+  border-radius: 8px;
+}
+.voice-inner .v-transcript {
+  color: var(--ink);
+  font-size: 1.25rem;
+  min-height: 82px;
+  max-height: 22dvh;
+  overflow: auto;
+  text-wrap: balance;
+}
+.voice-inner .v-error {
+  color: var(--danger);
+  background: var(--tint);
+}
+.v-toast {
+  position: fixed;
+  z-index: 99;
+  top: 16px;
+  right: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  max-width: min(90vw, 380px);
+}
+@media (max-width: 600px) {
+  .voice-sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 26px 26px 0 0;
+    max-height: 96dvh;
+  }
+  .voice-inner {
+    padding: 6px 20px max(18px, env(safe-area-inset-bottom));
+    gap: 11px;
+  }
+  .voice-face,
+  .voice-face .mascot {
+    width: 104px;
+  }
+  .composer .row {
+    gap: 4px;
+  }
+  .composer .pref {
+    max-width: calc(100% - 146px);
+    padding-inline: 5px;
+    font-size: 0.78rem;
+  }
+  .voice-buttons {
+    gap: 0;
+  }
+  .read-reply {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-face.on::before,
+  .voice-face.on::after {
+    animation: none;
+  }
+  .v-wave i {
+    transition: none;
+  }
+}
+
+/* Keep both decision and discard controls together at laptop heights. */
+.voice-sheet:has(.v-error),
+.voice-sheet:has(.v-decision) {
+  .voice-face,
+  .voice-face .mascot {
+    width: 70px;
+    margin-block: 0;
+  }
+  .voice-inner {
+    gap: 9px;
+  }
+  .v-edit textarea {
+    min-height: 0;
+    height: 2.8em;
+  }
+  .v-decision {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 700px) {
+  .voice-sheet:has(.v-error) .voice-face,
+  .voice-sheet:has(.v-decision) .voice-face {
+    display: none;
+  }
+}
+
+.voice-inner .v-pack,
+.voice-inner .v-dictate {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 650;
+}
+.voice-inner .v-secondary {
+  border: 1px solid var(--line);
+}
+.voice-sheet:has(.v-pack, .v-dictate, .v-secondary) .voice-face,
+.voice-sheet:has(.v-pack, .v-dictate, .v-secondary) .voice-face .mascot {
+  width: 76px;
+  margin-block: 0;
+}
+.voice-sheet:has(.v-pack, .v-dictate, .v-secondary) .voice-inner {
+  gap: 9px;
+}

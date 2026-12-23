@@ -1,0 +1,9 @@
+{
+  "name": "@twiggy/database",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@twiggy/contracts": "workspace:*"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@twiggy/server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@twiggy/contracts": "workspace:*",
+    "@twiggy/commerce": "workspace:*",
+    "@twiggy/database": "workspace:*"
+  }
+}

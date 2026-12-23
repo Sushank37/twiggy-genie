@@ -1,0 +1,9 @@
+{
+  "name": "@twiggy/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./options": "./options.ts"
+  }
+}

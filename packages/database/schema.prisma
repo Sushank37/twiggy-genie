@@ -1,0 +1,357 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Diet {
+  veg
+  jain
+  eggetarian
+  nonveg
+}
+
+enum Kind {
+  veg
+  egg
+  nonveg
+}
+
+model Restaurant {
+  id          String  @id
+  name        String
+  city        String
+  cuisine     String
+  description String
+  lat         Float
+  lng         Float
+  rating      Float
+  open_hours  String
+  is_open     Boolean
+  price_band  Int
+  dishes      Dish[]
+
+  @@index([city, is_open])
+}
+
+model Dish {
+  cartItems     CartItem[]
+  id            String     @id
+  restaurant_id String
+  restaurant    Restaurant @relation(fields: [restaurant_id], references: [id], onDelete: Restrict)
+  name          String
+  veg_type      Kind
+  jain_friendly Boolean
+  spice_level   Int
+  allergens     String[]
+  pricePaise    Int
+  prep_minutes  Int
+  rating        Float
+
+  @@index([restaurant_id, pricePaise])
+}
+
+model EvalUser {
+  tables DiningGroup[]
+  seats GroupSeat[]
+  conversations Conversation[]
+  revision      Int            @default(0)
+  account       Account?
+  addresses     Address[]
+  sessions      Session[]
+  cart          Cart?
+  orders        Order[]
+  updatedAt     DateTime       @default(now()) @updatedAt
+  id            String         @id @default(uuid()) @db.Uuid
+  diet          Diet
+  allergens     String[]
+  city          String
+  budgetPaise   Int
+  lat           Float?
+  lng           Float?
+  tokens        AccessToken[]
+  createdAt     DateTime       @default(now())
+}
+
+model AccessToken {
+  id        String    @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  personal  Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  digest    String    @id
+  owner     EvalUser  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   String    @db.Uuid
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([ownerId])
+  @@index([expiresAt])
+}
+
+model Account {
+  rememberTaste Boolean @default(false)
+  learnFeedback Boolean @default(false)
+  pauseSuggestions Boolean @default(false)
+  tasteSince DateTime?
+  tasteRevision Int @default(0)
+  signals Json @default("[]")
+  preferenceMemory Boolean @default(false)
+  ownerId      String   @id @db.Uuid
+  owner        EvalUser @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  cuisines     String[]
+  spice        Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Address {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String   @db.Uuid
+  owner     EvalUser @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  label     String
+  street    String
+  city      String
+  lat       Float?
+  lng       Float?
+  selected  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([ownerId])
+}
+
+model Session {
+  digest    String    @id
+  ownerId   String    @db.Uuid
+  owner     EvalUser  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([ownerId])
+  @@index([expiresAt])
+}
+
+model Cart {
+  id            String              @id @default(uuid()) @db.Uuid
+  ownerId       String              @unique @db.Uuid
+  owner         EvalUser            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  version       Int                 @default(0)
+  constraints   Json                @default("{}")
+  items         CartItem[]
+  confirmations OrderConfirmation[]
+  retries       IdempotencyRecord[]
+  updatedAt     DateTime            @updatedAt
+}
+
+model IdempotencyRecord {
+  cartId      String   @db.Uuid
+  cart        Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  key         String
+  fingerprint String
+  createdAt   DateTime @default(now())
+
+  @@id([cartId, key])
+}
+
+model CartItem {
+  cartId    String   @db.Uuid
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  dishId    String
+  dish      Dish     @relation(fields: [dishId], references: [id])
+  quantity  Int
+  version   Int
+  updatedAt DateTime @updatedAt
+
+  @@id([cartId, dishId])
+  @@index([dishId], map: "item_lookup")
+}
+
+model OrderConfirmation {
+  digest        String    @id
+  cartId        String    @db.Uuid
+  cart          Cart      @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  version       Int
+  stage         Int
+  binding       String
+  createdAt     DateTime  @default(now())
+  expiresAt     DateTime
+  usedAt        DateTime?
+  invalidatedAt DateTime?
+
+  @@index([cartId, usedAt, invalidatedAt])
+}
+
+enum Status {
+  PLACED
+  ACCEPTED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+model Order {
+  table DiningGroup?
+  id                 String             @id @default(uuid()) @db.Uuid
+  ownerId            String             @db.Uuid
+  owner              EvalUser           @relation(fields: [ownerId], references: [id])
+  confirmationDigest String             @unique
+  restaurantId       String
+  restaurantName     String
+  address            Json
+  constraints        Json
+  totalPaise         Int
+  etaMinutes         Int
+  status             Status             @default(PLACED)
+  createdAt          DateTime           @default(now())
+  dueAt              DateTime?
+  items              OrderItem[]
+  events             OrderStatusEvent[]
+
+  @@index([ownerId, createdAt])
+  @@index([dueAt])
+}
+
+model OrderItem {
+  orderId    String @db.Uuid
+  order      Order  @relation(fields: [orderId], references: [id])
+  dishId     String
+  name       String
+  pricePaise Int
+  quantity   Int
+  dietary    Json
+
+  @@id([orderId, dishId])
+}
+
+model OrderStatusEvent {
+  id        Int      @id @default(autoincrement())
+  orderId   String   @db.Uuid
+  order     Order    @relation(fields: [orderId], references: [id])
+  status    Status
+  createdAt DateTime @default(now())
+
+  @@unique([orderId, status])
+}
+
+model Conversation {
+  id          String         @id @default(uuid()) @db.Uuid
+  ownerId     String         @db.Uuid
+  owner       EvalUser       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title       String         @default("New conversation")
+  revision    Int            @default(0)
+  memory      Json           @default("{}")
+  lockedUntil DateTime?
+  approval    String?
+  renderId    String?        @db.Uuid
+  expiresAt   DateTime?
+  ackDigest   String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @default(now()) @updatedAt
+  messages    GenieMessage[]
+
+  @@index([ownerId, updatedAt])
+}
+
+model GenieMessage {
+  id             String       @id @default(uuid()) @db.Uuid
+  conversationId String       @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  revision       Int
+  content        String
+  events         Json         @default("[]")
+  usage          Json         @default("{}")
+  createdAt      DateTime     @default(now())
+
+  @@unique([conversationId, revision, role])
+}
+
+model DiningGroup {
+ id String @id @default(uuid()) @db.Uuid
+ hostId String @db.Uuid
+ host EvalUser @relation(fields:[hostId],references:[id])
+ config Json
+ version Int @default(1)
+ state String @default("OPEN")
+ invite String? @unique
+ inviteUntil DateTime?
+ expires DateTime
+ created DateTime @default(now())
+ lines Json @default("[]")
+ plans Json @default("[]")
+ pollClosed Boolean @default(false)
+ proof String?
+ ack String?
+ binding String?
+ until DateTime?
+ orderId String? @unique @db.Uuid
+ order Order? @relation(fields:[orderId],references:[id])
+ receipt Json?
+ seats GroupSeat[]
+ events GroupEvent[]
+ @@index([hostId,created])
+ @@index([expires])
+}
+model GroupSeat {
+ id String @id @default(uuid()) @db.Uuid
+ groupId String @db.Uuid
+ group DiningGroup @relation(fields:[groupId],references:[id])
+ ownerId String @db.Uuid
+ owner EvalUser @relation(fields:[ownerId],references:[id])
+ name String
+ preferences Json?
+ ready String?
+ vote String?
+ joined DateTime @default(now())
+ departed DateTime?
+ seen DateTime @default(now())
+ @@unique([groupId,ownerId])
+ @@index([ownerId,departed])
+}
+model GroupEvent {
+ groupId String @db.Uuid
+ group DiningGroup @relation(fields:[groupId],references:[id])
+ version Int
+ operation String
+ text String
+ created DateTime @default(now())
+ @@id([groupId,version])
+ @@unique([groupId,operation])
+}
+
+// All charges are integer billionths of a US dollar. No link with cascading user deletion.
+model OpenAIUsage {
+  id             String   @id
+  session        String
+  provider       String   @default("openai")
+  model          String
+  pricing        String
+  category       String
+  createdAt      DateTime @default(now())
+  resolvedAt     DateTime?
+  inputBound     Int
+  outputBound    Int
+  reservedNano   BigInt
+  chargedNano    BigInt
+  state          String   @default("RESERVED")
+  error          String?
+  providerId     String?
+  inputTokens    Int?
+  outputTokens   Int?
+  cachedTokens   Int?
+  writeTokens    Int?
+  shortWrites    Int?
+  reasoning      Int?
+  inputNano      BigInt?
+  outputNano     BigInt?
+  durationMs     Int?
+
+  @@index([session])
+  @@index([state])
+}

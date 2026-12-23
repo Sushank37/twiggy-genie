@@ -1,0 +1,175 @@
+.taste-panel,
+.meal-plan {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: clamp(14px, 3vw, 22px);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.taste-panel h3,
+.taste-feedback summary,
+.meal-plan > strong,
+.taste-home,
+.meal-actions,
+.taste-entry,
+.taste-feature,
+.taste-signal,
+.taste-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.taste-panel h3 svg,
+.meal-plan > strong,
+.taste-home svg,
+.taste-feedback summary {
+  color: var(--accent);
+}
+.taste-panel p,
+.meal-plan p,
+.taste-panel small,
+.meal-line small {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.taste-panel small,
+.taste-feature b,
+.meal-line b {
+  display: block;
+}
+.taste-panel label.taste-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 15px 0;
+}
+.taste-panel label.taste-check input {
+  accent-color: var(--accent);
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.taste-panel details,
+.meal-line,
+.taste-signal {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.taste-panel summary,
+.taste-feedback summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding-block: 8px;
+}
+.taste-feedback summary {
+  font-size: 0.84rem;
+  min-height: 40px;
+}
+.taste-home,
+.meal-actions,
+.taste-entry {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.taste-feature,
+.taste-home {
+  padding: 12px;
+  background: var(--tint);
+  border-radius: 14px;
+  font-size: 0.88rem;
+}
+.taste-home {
+  justify-content: center;
+  margin: 16px auto;
+  max-width: 780px;
+}
+.taste-entry select {
+  flex: 1;
+  min-width: 115px;
+  max-width: 100%;
+}
+.taste-signal {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.taste-feature b {
+  text-transform: capitalize;
+  font-size: 1rem;
+  margin: 3px 0;
+}
+.taste-bar {
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+.taste-bar progress {
+  accent-color: var(--accent);
+  flex: 1;
+  min-width: 0;
+  height: 11px;
+}
+.taste-feedback button,
+.taste-home button,
+.meal-actions button,
+.taste-panel details button {
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  min-height: 42px;
+  margin: 2px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.taste-home button,
+.taste-feedback button {
+  background: var(--surface);
+}
+.taste-home button:hover,
+.taste-feedback button:hover,
+.taste-panel summary:hover {
+  color: var(--accent);
+}
+.meal-plan {
+  margin: 12px 0;
+  max-width: 660px;
+}
+.meal-plan h3 {
+  font: 700 1.25rem var(--head);
+  margin: 9px 0;
+}
+.meal-line {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(64px, 16vw, 104px) 1fr auto;
+  gap: 14px;
+}
+.meal-line .photo,
+.taste-feature .photo {
+  width: 100%;
+  height: 80px;
+  max-width: 104px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.meal-line b {
+  margin: 3px 0;
+}
+.meal-plan .taste-signal > strong {
+  font: 750 1.3rem var(--head);
+}
+@media (max-width: 550px) {
+  .meal-line {
+    grid-template-columns: 68px 1fr;
+    gap: 5px 10px;
+  }
+  .meal-line > b {
+    grid-column: 2;
+  }
+  .meal-actions .primary {
+    width: 100%;
+  }
+  .taste-home b {
+    flex-basis: 85%;
+  }
+}

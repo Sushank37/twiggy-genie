@@ -1,0 +1,9 @@
+{
+  "name": "@twiggy/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@twiggy/contracts": "workspace:*",
+    "@twiggy/commerce": "workspace:*"
+  }
+}
