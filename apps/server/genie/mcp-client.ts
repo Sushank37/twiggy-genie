@@ -75,7 +75,12 @@ export class Channel {
           ]),
         }),
       requestInit: {
-        headers: { Authorization: "Bearer " + this.credential.token },
+        headers: {
+          Authorization: "Bearer " + this.credential.token,
+          // The first schema compilation can outlast the listener's keep-alive
+          // on limited CPUs. Avoid stale loopback sockets without retrying writes.
+          ...(!process.env.MCP_INTERNAL_URL ? { Connection: "close" } : {}),
+        },
         redirect: "error",
       },
     });
