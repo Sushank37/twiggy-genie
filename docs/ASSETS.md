@@ -22,3 +22,5 @@ The server and UI share `dishFamily` in [contracts](../packages/contracts/option
 - Lucide React supplies interface icons under its [ISC and upstream MIT notices](../apps/web/public/licenses/lucide.txt). The app serves the notices under /licenses/.
 - [Product screens](GALLERY.md) show synthetic examples and simulated receipts. The voice screen demonstrates transcript review with a controlled adapter. The evaluation dashboard is a historical development view.
 - [Third-party attribution](../THIRD_PARTY_NOTICES.txt) accompanies the frontend at `/licenses/THIRD_PARTY_NOTICES.txt` in builds from this tree. The component licences apply to their respective materials. There is no project-wide open-source licence for original code.
+
+Tailwind CSS contributes the base reset and theme rules. Its installed MIT text is included alongside the eight JavaScript packages, the embedded QR encoder and both shipped font families. The gallery uses original viewport captures and selected panel crops. All examples are simulated.

@@ -84,9 +84,9 @@ Explicit opt-in and removal controls for a saved dosa preference.
 
 ## Twiggy Together
 
-Four synthetic diners ready to plan together.
+Three synthetic diners choosing a shared meal.
 
-<a href="screens/table.webp"><img src="screens/table.webp" alt="Four synthetic diners ready to plan together" width="940"></a>
+<a href="screens/table.webp"><img src="screens/table.webp" alt="Three synthetic diners choosing a shared meal" width="940"></a>
 
 ## Group recommendations and voting
 
