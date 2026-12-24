@@ -1,10 +1,10 @@
 # Visual assets and attribution
 
-## Catalogue photographs
+## Catalogue illustrations
 
-The competition dataset supplies dish names, prices, availability and dietary facts. The images are **AI-generated illustrations** commissioned for this local build with OpenAI image generation. No restaurant supplied these pictures. They provide a visual reference for a family of dishes. A pictured garnish, side or portion says nothing about the actual order, ingredients, quantity or cross-contact. The UI labels representative imagery. Only catalogue metadata informs the safety policy.
+The project owner confirms that the food images are **AI-generated illustrations** created during the Codex-assisted development of Twiggy Genie. They represent dish families and may differ from actual restaurant preparations. They are not restaurant photographs. Only the supplied catalogue informs dietary and allergen checks. A pictured garnish or side says nothing about ingredients, quantity or cross-contact.
 
-Four 1536 × 1024 source sheets used warm light, close framing and Indian serving dishes. Each sheet has three columns and four rows. Each 512 × 256 cell was cropped inward by 7 pixels on the left and 8 at the top, then encoded as a 498 × 240 WebP with cwebp quality 83. The two spare images on sheet four were omitted. The app ships 46 separate files (about 1.6 MiB) in [public/food](../apps/web/public/food), without a remote host or runtime generator. Generated originals are subject to the applicable generation service terms. No claim of exclusivity or third-party photographic licence is made.
+A separate image comparison matched all 46 deployed WebPs to distinct cells in four 1536 × 1024 source sheets. Each sheet has three columns and four rows. The 498 × 240 images align with crops inset 7 pixels from the left and 8 from the top of each cell. The last two cells of sheet four are unused. All 3,000 catalogue dishes map to these 46 [local files](../apps/web/public/food). The comparison establishes the visual mapping. It does not identify a generation model or account, establish exclusive rights or reconstruct the exact encoding process.
 
 The server and UI share `dishFamily` in [contracts](../packages/contracts/options.ts). It normalizes case, whitespace and punctuation and strips known suffixes including Coastal. File keys use hyphenated lowercase words. Different named preparations such as Masala Dosa and Mysore Masala Dosa have different files. A failed image falls back to the original Genie vector. Cards have reserved dimensions, object-fit cropping, alt text and lazy loading except for the nearby strip. The database coverage test checks every official name. It cannot certify that the depicted preparation matches a particular kitchen.
 

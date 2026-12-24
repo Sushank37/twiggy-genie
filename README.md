@@ -12,6 +12,8 @@ Ask for something spicy under ₹300, add a deadline, then change your mind. Gen
 
 India AI Open · Round 2 · 120 restaurants · 3,000 dishes · 6 cities
 
+**Stack** React and TypeScript, Express on Node.js, PostgreSQL with Prisma, and the official MCP SDK. The browser uses session cookies with CSRF protection. The commerce API and MCP tools resolve ownership on the server and share cart, checkout and order policies.
+
 **Demo conditions** Orders and delivery are simulated. The hosted interpreter runs deterministically. The repository also includes optional Gemini and OpenAI adapters. No model key is required to try the app or run the checks.
 
 ## Try it in 90 seconds
@@ -162,6 +164,8 @@ With development stopped, run `corepack pnpm lint`, `corepack pnpm test` and `co
 ## Limits and attribution
 
 Free hosting may need time to wake. Severe CPU throttling can slow simultaneous requests. The catalogue is finite and opening flags are supplied facts. Browser recognition may use a vendor service or be unavailable. Controlled voice tests and mobile viewports do not establish hardware accuracy. Provider quotas and schema failures can limit optional inference. Text ordering remains available.
+
+Codex assisted extensively with implementation, debugging, testing and food illustration generation. That development workflow is separate from the deterministic assistant running in the hosted demo.
 
 [Food imagery and branding](docs/ASSETS.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt) · No project-wide open-source licence selected.
 
