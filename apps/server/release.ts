@@ -70,7 +70,7 @@ export function frontend(app: Express) {
     if (!["GET", "HEAD"].includes(req.method)) return next();
     const path = req.path;
     if (
-      /^\/(?:assets\/[\w.-]+\.(?:css|js|woff2)|food\/[a-z0-9-]+\.webp|licenses\/(?:inter|lucide|plus-jakarta-sans)\.txt|twiggy\.svg)$/.test(
+      /^\/(?:assets\/[\w.-]+\.(?:css|js|woff2)|food\/[a-z0-9-]+\.webp|licenses\/(?:inter|lucide|plus-jakarta-sans|THIRD_PARTY_NOTICES)\.txt|twiggy\.svg)$/.test(
         path,
       )
     ) {
