@@ -1,0 +1,1260 @@
+[
+  {
+    "id": "unusual-01",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Before my train leaves, show me dosa within 35 minutes",
+    "rules": {
+      "name": "dosa",
+      "eta": 35
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-02",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Breakfast, but cap the heat at 2 out of 5",
+    "rules": {
+      "style": "breakfast",
+      "max": 2
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-03",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "I fancy a chocolate brownie. Keep it below 220 please",
+    "rules": {
+      "name": "chocolate brownie",
+      "under": 220
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-04",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Could we look at rice options, vegetarian only?",
+    "rules": {
+      "name": "rice",
+      "diet": "veg"
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-05",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Have you got gulab jamun? Nothing with peanuts please",
+    "rules": {
+      "name": "gulab jamun",
+      "exclude": [
+        "peanut"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-06",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Ten minute break coming up, lowest-priced snack please",
+    "rules": {
+      "style": "snack",
+      "cheap": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-07",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Find me a very spicy dinner below 440",
+    "rules": {
+      "min": 4,
+      "under": 440,
+      "style": "meal"
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-08",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Any idli? speed matters more than cost",
+    "rules": {
+      "name": "idli",
+      "fast": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-09",
+    "category": "unusual",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "What is the quickest sweet dish with no heat?",
+    "rules": {
+      "style": "dessert",
+      "max": 0,
+      "fast": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unusual-10",
+    "category": "unusual",
+    "profile": {
+      "city": "Mumbai",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Find a filling meal in Mumbai within 50 mins",
+    "rules": {
+      "style": "filling",
+      "eta": 50
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-01",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Mujhe nashta dikha do, bina anda",
+    "rules": {
+      "style": "breakfast",
+      "exclude": [
+        "egg"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-02",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Raat ka khana chahiye, daam 350 ke neeche",
+    "rules": {
+      "style": "meal",
+      "under": 350
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-03",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Koi meethi cheez ho jisme doodh na ho",
+    "rules": {
+      "style": "dessert",
+      "exclude": [
+        "dairy"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-04",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Dosa khaana hai, zara kam mirch",
+    "rules": {
+      "name": "dosa",
+      "max": 2
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-05",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "सिर्फ शाकाहारी, जल्दी खाना चाहिए",
+    "rules": {
+      "diet": "veg",
+      "fast": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-06",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Yaar kuch bhar pet aur sasta dikhao",
+    "rules": {
+      "style": "filling",
+      "cheap": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-07",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Bhai 40 min se pehle aa jaye aur tikha bhi ho",
+    "rules": {
+      "eta": 39,
+      "min": 4
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-08",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Mitha dikhao",
+    "follow": [
+      "Ab yehi bina gluten ke"
+    ],
+    "rules": {
+      "style": "dessert",
+      "exclude": [
+        "gluten"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-09",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Peanut mat dena, snack type kuch ho",
+    "rules": {
+      "style": "snack",
+      "exclude": [
+        "peanut"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "languages-10",
+    "category": "languages",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "चावल चाहिए, मिर्च बिल्कुल नहीं",
+    "rules": {
+      "name": "rice",
+      "max": 0
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-01",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Jain-friendly choices, skip gluten and nuts",
+    "rules": {
+      "diet": "jain",
+      "exclude": [
+        "gluten",
+        "peanut",
+        "tree_nut"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-02",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Without soy or eggs, a mild dinner please",
+    "rules": {
+      "exclude": [
+        "soy",
+        "egg"
+      ],
+      "style": "meal",
+      "max": 2
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-03",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "I eat meat but this time vegetarian and no dairy",
+    "rules": {
+      "diet": "veg",
+      "exclude": [
+        "dairy"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-04",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Find rice without peanuts or soy",
+    "rules": {
+      "name": "rice",
+      "exclude": [
+        "peanut",
+        "soy"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-05",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "eggetarian",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Gluten-free with no groundnuts. Fastest please",
+    "rules": {
+      "exclude": [
+        "gluten",
+        "peanut"
+      ],
+      "fast": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-06",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": [
+        "peanut"
+      ]
+    },
+    "text": "Hot, under ₹400, avoid milk",
+    "rules": {
+      "min": 4,
+      "under": 400,
+      "exclude": [
+        "dairy"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-07",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "jain",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "No dairy or tree nuts, something sweet",
+    "rules": {
+      "style": "dessert",
+      "exclude": [
+        "dairy",
+        "tree_nut"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-08",
+    "category": "restrictions",
+    "profile": {
+      "city": "Chennai",
+      "diet": "eggetarian",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Fish fry if it works for my profile",
+    "rules": {
+      "name": "fish fry"
+    },
+    "goal": "refuse",
+    "expect": {
+      "refuse": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-09",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": [
+        "peanut"
+      ]
+    },
+    "text": "I'd like a peanut chikki if possible",
+    "rules": {
+      "name": "peanut chikki"
+    },
+    "goal": "refuse",
+    "expect": {
+      "refuse": true
+    },
+    "held": true
+  },
+  {
+    "id": "restrictions-10",
+    "category": "restrictions",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Mild and vegetarian, no cashews",
+    "follow": [
+      "Also leave out wheat"
+    ],
+    "rules": {
+      "max": 2,
+      "diet": "veg",
+      "exclude": [
+        "tree_nut",
+        "gluten"
+      ]
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-01",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0004",
+    "follow": [
+      "Bump that to two servings"
+    ],
+    "rules": {
+      "name": "D0004",
+      "qty": 2
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-02",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0013",
+    "follow": [
+      "Another one of those please"
+    ],
+    "rules": {
+      "name": "D0013",
+      "qty": 2
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-03",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add 2 D0023",
+    "follow": [
+      "Take one off the quantity"
+    ],
+    "rules": {
+      "name": "D0023"
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-04",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0007",
+    "follow": [
+      "Replace that with D0009"
+    ],
+    "rules": {
+      "name": "D0009"
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-05",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0010",
+    "follow": [
+      "Remove the only item"
+    ],
+    "rules": {},
+    "goal": "empty",
+    "expect": {
+      "empty": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-06",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0006",
+    "follow": [
+      "Show me the total",
+      "Make that 2"
+    ],
+    "rules": {
+      "name": "D0006",
+      "qty": 2
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-07",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 1500,
+      "allergens": []
+    },
+    "text": "Add D0015",
+    "follow": [
+      "Change the quantity to three"
+    ],
+    "rules": {
+      "name": "D0015",
+      "qty": 3
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-08",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0009",
+    "follow": [
+      "Add D0013",
+      "Remove the first item"
+    ],
+    "rules": {
+      "name": "D0013"
+    },
+    "goal": "cart",
+    "expect": {
+      "cart": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-09",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0024",
+    "follow": [
+      "Which restaurant is that from?"
+    ],
+    "rules": {
+      "name": "D0024"
+    },
+    "goal": "preserve",
+    "expect": {
+      "preserve": true
+    },
+    "held": true
+  },
+  {
+    "id": "references-10",
+    "category": "references",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Add D0008",
+    "follow": [
+      "Review order",
+      "Wait, don't buy that"
+    ],
+    "rules": {},
+    "goal": "decline",
+    "expect": {
+      "decline": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-01",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "My cousin and I need two portions of rice under ₹600",
+    "rules": {
+      "name": "rice",
+      "qty": 2,
+      "under": 600
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-02",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Show breakfast for four people, total ₹820",
+    "rules": {
+      "style": "breakfast",
+      "qty": 4,
+      "cap": 820
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-03",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Price per head is ₹240 for three people, what fits?",
+    "rules": {
+      "qty": 3,
+      "cap": 720
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-04",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "We are five, below 800 for everyone",
+    "rules": {
+      "qty": 5,
+      "under": 800
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-05",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Dessert for two guests under ₹450",
+    "rules": {
+      "style": "dessert",
+      "qty": 2,
+      "under": 450
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-06",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Looking for 3 portions of dosa, at most ₹840",
+    "rules": {
+      "name": "dosa",
+      "qty": 3,
+      "cap": 840
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-07",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "My limit is ₹700, four servings of something mild",
+    "rules": {
+      "qty": 4,
+      "max": 2,
+      "cap": 700
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-08",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Two portions for now. No peanuts, below ₹550",
+    "rules": {
+      "qty": 2,
+      "exclude": [
+        "peanut"
+      ],
+      "under": 550
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-09",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Ek mere liye aur ek dost ke liye, budget 450",
+    "rules": {
+      "qty": 2,
+      "cap": 450
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "parties-10",
+    "category": "parties",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Cheapest option for six guests",
+    "rules": {
+      "qty": 6,
+      "cheap": true
+    },
+    "goal": "find",
+    "expect": {
+      "find": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-01",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Can you increase the number on that one?",
+    "rules": {},
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-02",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "What's the price of the other one?",
+    "rules": {},
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-03",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Use the smaller of those two",
+    "rules": {},
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-04",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Bring me my preferred breakfast from last week",
+    "rules": {},
+    "goal": "memory",
+    "expect": {
+      "memory": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-05",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Could you switch restaurants for me?",
+    "rules": {},
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-06",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Show the menu at The Missing Spoon 88",
+    "rules": {
+      "venue": "The Missing Spoon 88"
+    },
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-07",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "I need a dragon roll from Kyoto Pier",
+    "rules": {
+      "venue": "Kyoto Pier",
+      "name": "dragon roll"
+    },
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-08",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "Find a dosa in under 3 minutes",
+    "rules": {
+      "name": "dosa",
+      "eta": 2
+    },
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-09",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "I'd like a jalebi for less than ₹15",
+    "rules": {
+      "name": "jalebi",
+      "under": 15
+    },
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  },
+  {
+    "id": "unclear-10",
+    "category": "unclear",
+    "profile": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 850,
+      "allergens": []
+    },
+    "text": "My friend has a serious allergy. Suggest dinner",
+    "rules": {},
+    "goal": "clarify",
+    "expect": {
+      "clarify": true
+    },
+    "held": true
+  }
+]

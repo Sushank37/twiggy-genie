@@ -11,7 +11,21 @@
     "db:migrate": "prisma migrate deploy --schema packages/database/schema.prisma",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && tsx apps/server/mcp/build-validators.ts && vite build apps/web && esbuild apps/server/main.ts --bundle --platform=node --packages=external --alias:@twiggy/database=./packages/database/index.ts --alias:@twiggy/commerce=./packages/commerce/index.ts --alias:@twiggy/contracts=./packages/contracts --format=esm --outfile=dist/server.js",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "dev": "concurrently -k 'npm run dev:api' 'npm run dev:web'",
+    "dev:api": "tsx watch apps/server/main.ts",
+    "dev:web": "vite apps/web",
+    "db:seed": "tsx packages/database/seed.ts",
+    "test:mcp": "node tests/mcp/run.mjs",
+    "test:inspector": "node tests/mcp/run.mjs inspector",
+    "eval:official": "tsx evals/runner.ts official",
+    "eval:extended": "tsx evals/runner.ts extended",
+    "eval:mcp": "tsx evals/runner.ts mcp",
+    "eval": "tsx evals/runner.ts official",
+    "test": "node tests/run.mjs",
+    "lint": "eslint apps packages tests evals",
+    "data:fetch": "tsx packages/database/download.ts",
+    "judge": "node tests/run.mjs judge"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

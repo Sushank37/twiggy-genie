@@ -187,7 +187,7 @@ function replacement(t: string) {
     /^(?:(.+?) (?:hata ke|hata kar|ki jagah|change kar(?:ke| ke))|(?:replace|swap|switch) (.+?) (?:with|for|to)) (.+?)(?: daal(?:na)?| dal(?:na)?| add)?(?: do)?(?: bhai)?$/,
   );
   if (!hit) return;
-  const old = hit[1] ?? hit[2];
+  const old = (hit[1] ?? hit[2]).replace(/^the /, "");
   return {
     source:
       /^(?:it|this|that|in (?:the )?cart|usse|ise|iski|uski|isko|ye)$/.test(old)
@@ -758,6 +758,19 @@ export async function resolve(
     delete local.dish;
     delete local.adjust;
     local.filters = {};
+    return;
+  }
+  // A comparative describes the replacement, not a catalogue name. Keep the
+  // source so two matching cart lines still require an explicit selection.
+  if (
+    repl &&
+    local.adjust === "milder" &&
+    /^(?:(?:something|anything|a|an|some) )?(?:a little |a bit )?(?:less spicy|milder|kam teekha)(?: one| option| alternative)?(?: please)?$/.test(
+      repl.target,
+    )
+  ) {
+    local.intent = "SWAP_ITEM";
+    local.dish = repl.source;
     return;
   }
   if (repl && !/cheaper|milder|faster|d\d{4}/.test(t)) {

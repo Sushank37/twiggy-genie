@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twiggy · Evaluation lab</title>
+    <link rel="icon" href="/brand.svg" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script defer src="/view.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <img src="/brand.svg" alt="" />twiggy<span>Labs</span>
+      </div>
+      <div class="tag">Evaluation</div>
+      <nav aria-label="Report"></nav>
+      <button id="theme" aria-label="Switch theme">◐ &nbsp; Switch theme</button
+      ><small>Local reports · Read only</small>
+    </aside>
+    <main>
+      <header>
+        <select aria-label="Run" id="runs"></select>
+        <div id="exports"></div>
+      </header>
+      <div id="content" aria-live="polite">Reading local runs…</div>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+  </body>
+</html>

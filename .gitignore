@@ -22,3 +22,5 @@ evals/results/
 evals/.cache/
 openai.env
 openai.env.*
+
+docs/evidence/
