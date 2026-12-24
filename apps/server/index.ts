@@ -105,6 +105,12 @@ const errors: ErrorRequestHandler = (err, _req, res, next) => {
     res.status(409).json({ error: { code: "ALREADY_EXISTS" } });
     return;
   }
+  if (
+    ["P1001", "P1002", "P1017", "P2024"].includes(err.code ?? err.errorCode)
+  ) {
+    res.status(503).json({ error: { code: "DATABASE_UNAVAILABLE" } });
+    return;
+  }
   const status = [400, 413, 415].includes(err.status) ? err.status : 500;
   res.status(status).json({
     error: { code: status === 500 ? "INTERNAL_ERROR" : "INVALID_BODY" },

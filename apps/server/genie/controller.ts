@@ -623,11 +623,15 @@ export async function runTurn(
         );
       }
       if (time.calm) {
-        if (context.f.priority === "price" && /\b(?:bas|only|just)\b/.test(t)) {
+        if (
+          !time.clear &&
+          context.f.priority === "price" &&
+          /\b(?:bas|only|just)\b/.test(t)
+        ) {
           if (m.filters.deliver_by || m.timing?.strict)
             return ask(
               "Keep your delivery deadline or remove it? Other restrictions stay active.",
-              "Keep your delivery deadline or remove it? Baaki shartein wahi rahengi.",
+              "Delivery ki time limit rakhein ya hata dein? Baaki shartein wahi rahengi.",
             );
           delete m.filters.max_eta_minutes;
           delete f.max_eta_minutes;
@@ -635,7 +639,7 @@ export async function runTurn(
         delete m.filters.delivery_priority;
         if (m.filters.priority === "eta") delete m.filters.priority;
       }
-      if (time.clear && local.intent === "REMOVE_ITEM")
+      if (time.clear && (local.intent === "REMOVE_ITEM" || !sensitive))
         local.intent = "RECOMMEND";
       if (time.urgent && !time.calm && !time.clear) {
         f.priority = "eta";
@@ -672,6 +676,8 @@ export async function runTurn(
           );
         }
 
+        // Do not relax a separate cart's deadline while refining discovery.
+        const hadDeadline = !!m.filters.deliver_by && m.version !== undefined;
         delete m.transaction;
         delete m.filters.max_eta_minutes;
         delete f.max_eta_minutes;
@@ -688,7 +694,7 @@ export async function runTurn(
           if (m.filters.priority === "eta") delete m.filters.priority;
         }
         if (
-          time.clear ||
+          (time.clear && hadDeadline) ||
           (time.cutoff && m.version !== undefined && m.version > 0)
         ) {
           const allow = time.authorizeChange;
@@ -699,10 +705,20 @@ export async function runTurn(
       if (time.clear) {
         delete m.stage;
         transition(m, "IDLE");
-        return say(
-          "Delivery deadline removed. Your other limits still apply. What would you like next?",
-          "Time limit hata di. Baaki preferences wahi hain. Ab kya dekhein?",
-        );
+        if (context.f.priority === "price") {
+          f.priority = "price";
+          f.price_priority = "cheapest";
+          delete f.delivery_priority;
+        } else if (
+          input.source === "button" ||
+          !m.choices.length ||
+          sensitive ||
+          m.version
+        )
+          return say(
+            "Delivery deadline removed. Your other limits still apply. What would you like next?",
+            "Time limit hata di. Baaki preferences wahi hain. Ab kya dekhein?",
+          );
       }
     }
     if (context.conflict && !/mild starter.*spicy main/.test(t))
@@ -2069,6 +2085,13 @@ export async function runTurn(
         action.quantity,
       );
     }
+    if (time.clear && action.intent === "RECOMMEND") {
+      const summary = recommendation(m, context, usage.ranking?.complete);
+      return say(
+        "Delivery deadline removed. " + summary,
+        "Time limit hata di. " + summary,
+      );
+    }
     return say(
       action.intent === "COMPARE_OPTIONS"
         ? comparison(choices.slice(0, 3), m.filters, m.language === "hi")
@@ -2124,19 +2147,47 @@ export async function runTurn(
               "."
             : ""),
       );
+    if (
+      [
+        "MCP_TIMEOUT",
+        "MCP_UNAVAILABLE",
+        "DATABASE_UNAVAILABLE",
+        "MCP_CONTRACT",
+      ].includes(problem.code)
+    ) {
+      transition(m, "RECOVERABLE_ERROR");
+      if (ch.writeDispatched)
+        return say(
+          "I couldn’t verify the update. Check your cart and orders before making another change.",
+          "Update verify nahi hua. Kuch aur badalne se pehle cart aur orders check karein.",
+        );
+      if (problem.code === "DATABASE_UNAVAILABLE")
+        return say(
+          "I can’t reach the catalogue database right now. Please try again shortly.",
+          "Abhi catalogue se connection nahi hua. Thodi der baad try karein.",
+        );
+      if (problem.code === "MCP_TIMEOUT")
+        return usage.tools === 0
+          ? say(
+              "Genie took too long to connect. Please try again in a moment.",
+              "Genie ko connect hone mein der lagi. Thodi der baad try karein.",
+            )
+          : say(
+              "That lookup took too long. Please try again.",
+              "Jawab aane mein der lagi. Dobara try karein?",
+            );
+      return say(
+        "I couldn’t connect to the food service. Please try again shortly.",
+        "Thoda connection issue aa raha hai. Ek baar phir try karein?",
+      );
+    }
     const reasons: Record<string, string> = {
       ACTION_EXPIRED:
         "This change expired. Your cart is unchanged. Request a fresh change.",
       CART_CHANGED:
         "Your cart or profile changed. Review the current cart and request a new change.",
-      DATABASE_UNAVAILABLE:
-        "The catalogue database is unavailable. Check your cart when it reconnects before making another change.",
       INVALID_REQUEST:
         "That request could not be validated. Check your current cart and tell me the dish and quantity.",
-      MCP_UNAVAILABLE:
-        "The commerce service is unavailable. Check the current cart or order before retrying.",
-      MCP_TIMEOUT:
-        "The commerce request timed out. Check your cart or orders before another edit.",
       CHAT_BUDGET:
         "This cart exceeds your stated limit. Would you like cheaper options?",
       PREFERENCE_CONFLICT:
@@ -2174,10 +2225,6 @@ export async function runTurn(
         "Cart aapki batayi limit se zyada hai. Saste options dekhein?",
       PROFILE_BUDGET: "Yeh saved limit se zyada hai. Kitna budget rakhein?",
       CART_EMPTY: "Cart khaali hai. Kya daalein?",
-      MCP_TIMEOUT:
-        "Jawab aane mein der ho gayi. Dobara badalne se pehle cart ya order check karein.",
-      MCP_UNAVAILABLE:
-        "Abhi service se connection nahi hua. Dobara koshish se pehle cart ya order check karein.",
     };
     if (reasons[problem.code])
       return ask(reasons[problem.code], recoveryHi[problem.code]);

@@ -24,12 +24,16 @@ FROM base AS runtime
 ENV NODE_ENV=production GENIE_PROVIDER=deterministic OPENAI_ENABLED=false OPENAI_LIVE_TESTS=false EVAL_ENABLE_LIVE=false
 COPY --from=production /app/node_modules ./node_modules
 COPY --from=build /generated ./node_modules/.prisma
-COPY --from=build /app/dist/server.js ./dist/server.js
+COPY --from=build /app/dist/server.js /app/dist/validators.cjs ./dist/
 COPY --from=build /app/apps/web/dist ./apps/web/dist
 # Vite preserves the checkout's mode on public images and licenses.
 RUN chmod -R a+rX ./apps/web/dist && test -s ./apps/web/dist/twiggy.svg
 COPY package.json ./
+# Prime only module bytecode from the pinned runtime. No app boot or credentials.
+RUN mkdir -m 700 /app/.bytecode && chown node:node /app/.bytecode
 USER node
+ENV NODE_COMPILE_CACHE=/app/.bytecode
+RUN node --max-old-space-size=256 --v8-pool-size=1 --max-semi-space-size=16 --input-type=module -e "import {getCompileCacheDir} from 'node:module'; if (!getCompileCacheDir()) throw Error('Module cache unavailable'); await Promise.all(['express','zod','@modelcontextprotocol/client','@modelcontextprotocol/server','@modelcontextprotocol/node','@prisma/client'].map(name=>import(name)))"
 RUN node --input-type=module -e "import '@modelcontextprotocol/client'; import {PrismaClient} from '@prisma/client'; import {hash,verify} from '@node-rs/argon2'; new PrismaClient(); if(!await verify(await hash('build-test'),'build-test')) process.exit(1)"
 EXPOSE 10000
-CMD ["node","--max-old-space-size=256","dist/server.js"]
+CMD ["node","--max-old-space-size=256","--v8-pool-size=1","--max-semi-space-size=16","dist/server.js"]

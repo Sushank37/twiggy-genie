@@ -1,3 +1,4 @@
+import { Registry, checkTools, productionValidators } from "./registry";
 import {
   Client,
   StreamableHTTPClientTransport,
@@ -24,10 +25,10 @@ const contract = {
 } as const;
 type Name = keyof typeof contract;
 type Result<K extends Name> = z.infer<(typeof contract)[K][1]>;
-// The embedded server has an immutable public tool registry and uniform
-// capabilities. Only this fact expires here. Never share a transport or credential.
-let localContractUntil = 0;
+const names = Object.keys(contract);
+const registry = new Registry(names, productionValidators());
 export class Channel {
+  writeDispatched = false;
   private client?: Client;
   private credential?: Awaited<ReturnType<typeof issueInternal>>;
   constructor(
@@ -86,7 +87,12 @@ export class Channel {
     });
     const client = (this.client = new Client(
       { name: "twiggy-genie-controller", version: "1.0.0" },
-      { versionNegotiation: { mode: "auto" } },
+      {
+        versionNegotiation: { mode: "auto" },
+        ...(!process.env.MCP_INTERNAL_URL
+          ? { jsonSchemaValidator: registry.validator }
+          : {}),
+      },
     ));
     const opts = { signal: this.signal, timeout: 6000 };
     await client.connect(transport, opts);
@@ -96,21 +102,29 @@ export class Channel {
       timing.connectMs = discovered - start;
       timing.discoveryMs = 0;
     }
-    if (!process.env.MCP_INTERNAL_URL && localContractUntil > discovered)
-      return client;
-    const { tools } = await client.listTools({}, opts);
-    if (timing) timing.discoveryMs = performance.now() - discovered;
-    if (
-      tools.length !== 8 ||
-      Object.keys(contract).some(
-        (n) =>
-          !tools.some((t) => t.name === n && t.outputSchema && t.inputSchema),
-      )
-    )
-      throw new Problem("MCP_CONTRACT");
-    if (!process.env.MCP_INTERNAL_URL)
-      localContractUntil = performance.now() + 60000;
+    const load = async () => (await client.listTools({}, opts)).tools;
+    if (process.env.MCP_INTERNAL_URL) {
+      checkTools(names, await load());
+      if (timing) timing.discoveryMs = performance.now() - discovered;
+    } else {
+      const leader = await registry.ensure(load);
+      this.signal.throwIfAborted();
+      if (timing) {
+        const elapsed = performance.now() - discovered;
+        if (leader) timing.discoveryMs = elapsed;
+        else timing.contractWaitMs = elapsed;
+      }
+    }
     return client;
+  }
+  private options(name: string) {
+    return {
+      signal: this.signal,
+      timeout: 8500,
+      ...(!process.env.MCP_INTERNAL_URL
+        ? { toolDefinition: registry.get(name) }
+        : {}),
+    };
   }
   async together(group_id: string, version: number, action: Action) {
     const name = toolFor(action);
@@ -119,7 +133,7 @@ export class Channel {
       const client = await this.open();
       const response = await client.callTool(
         { name, arguments: { group_id, version, action } },
-        { signal: this.signal, timeout: 8500 },
+        this.options(name),
       );
       if (response.isError) {
         const detail = s.failure.parse(response.structuredContent);
@@ -175,9 +189,18 @@ export class Channel {
       this.signal.throwIfAborted();
       this.usage.tools++;
       executed = performance.now();
+      if (
+        [
+          "add_to_cart",
+          "preview_order",
+          "place_order",
+          "cancel_order",
+        ].includes(name)
+      )
+        this.writeDispatched = true;
       const response = await client.callTool(
         { name, arguments: args },
-        { signal: this.signal, timeout: 8500 },
+        this.options(name),
       );
       const elapsed = response._meta?.["twiggy.local/billMs"];
       if (

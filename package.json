@@ -10,7 +10,7 @@
     "db:generate": "prisma generate --schema packages/database/schema.prisma",
     "db:migrate": "prisma migrate deploy --schema packages/database/schema.prisma",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build apps/web && esbuild apps/server/main.ts --bundle --platform=node --packages=external --alias:@twiggy/database=./packages/database/index.ts --alias:@twiggy/commerce=./packages/commerce/index.ts --alias:@twiggy/contracts=./packages/contracts --format=esm --outfile=dist/server.js",
+    "build": "npm run typecheck && tsx apps/server/mcp/build-validators.ts && vite build apps/web && esbuild apps/server/main.ts --bundle --platform=node --packages=external --alias:@twiggy/database=./packages/database/index.ts --alias:@twiggy/commerce=./packages/commerce/index.ts --alias:@twiggy/contracts=./packages/contracts --format=esm --outfile=dist/server.js",
     "start": "node dist/server.js"
   },
   "dependencies": {

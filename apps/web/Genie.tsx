@@ -214,6 +214,7 @@ export function Genie(props: Props) {
         messages: [...messages, { ...last, events: [...last.events] }],
       });
     render();
+    let recovery = "";
     try {
       const response = await fetch("/api" + path + "/messages", {
         method: "POST",
@@ -232,7 +233,33 @@ export function Genie(props: Props) {
           source: voiceReview ? "voice" : button ? "button" : "typed",
         }),
       });
-      if (!response.ok || !response.body) throw Error();
+      if (!response.ok || !response.body) {
+        const hi =
+          /\b(?:hai|kya|bhai|kuch|chahiye|karo|dikha|bata|nahi)\b|[\u0900-\u097f]/i.test(
+            text,
+          );
+        if (response.status === 401)
+          recovery = hi
+            ? "Session khatam hua. Dobara sign in karein."
+            : "Your session has expired. Please sign in again.";
+        if ([502, 503, 504].includes(response.status)) {
+          const db =
+            (await response.json().catch(() => null))?.error?.code ===
+            "DATABASE_UNAVAILABLE";
+          recovery =
+            (db
+              ? hi
+                ? "Database abhi available nahi hai."
+                : "The database is temporarily unavailable."
+              : hi
+                ? "Genie abhi connect nahi hua."
+                : "Genie may still be getting ready.") +
+            (hi
+              ? " Thodi der baad cart aur orders check karein."
+              : " Wait a moment and check your cart and orders before repeating any changes.");
+        }
+        throw Error();
+      }
       playback.processing();
       const reader = response.body
         .pipeThrough(new TextDecoderStream())
@@ -278,14 +305,15 @@ export function Genie(props: Props) {
       warn(
         c.signal.aborted
           ? "Stopped. Review your cart before continuing."
-          : "Connection interrupted. Reopen the conversation and check the latest state before retrying.",
+          : recovery ||
+              "Connection interrupted. Reopen the conversation and check the latest state before retrying.",
       );
     } finally {
       stop.current = null;
       tool(undefined);
       status("");
       await Promise.all([load(chat.id), refresh()]).catch(() =>
-        warn("Refresh the page to reconnect."),
+        warn(recovery || "Refresh the page to reconnect."),
       );
       setBusy(false);
       playback.done(finished ? last.events : undefined, revision);

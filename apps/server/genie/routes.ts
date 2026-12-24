@@ -1,3 +1,4 @@
+import { admission } from "./admission";
 import { Router, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import { setImmediate as yieldIO } from "node:timers/promises";
@@ -19,6 +20,8 @@ import {
 import { Channel } from "./mcp-client";
 import { provider } from "./providers";
 export const genie = Router();
+if (process.env.NODE_ENV === "production")
+  genie.post("/:id/messages", admission());
 genie.use(
   (_req, res, next) => {
     res.locals.authStart = performance.now();
@@ -288,6 +291,7 @@ genie.post("/:id/messages", async (req, res) => {
   const events: Event[] = [];
   const usage = metrics();
   const timing = (usage.timeline = {} as Record<string, number>);
+  timing.queueMs = res.locals.queueMs ?? 0;
   timing.authMs = res.locals.authMs;
   timing.loadMs = loaded - started;
   timing.claimMs = performance.now() - loaded;
@@ -384,17 +388,22 @@ genie.post("/:id/messages", async (req, res) => {
       });
     });
     timing.persistMs = performance.now() - saveStarted;
-    timing.finalMs = performance.now() - started + timing.authMs;
+    timing.finalMs =
+      performance.now() - started + timing.authMs + timing.queueMs;
     usage.totalMs = Math.ceil(timing.finalMs);
     send({
       type: "message_completed",
       data: { revision: next, state: m.state, usage: customerUsage(usage) },
     });
   } catch {
-    await db.conversation.updateMany({
-      where: { ...where, revision: next },
-      data: { lockedUntil: null, ...clear },
-    });
+    await db.conversation
+      .updateMany({
+        where: { ...where, revision: next },
+        data: { lockedUntil: null, ...clear },
+      })
+      .catch(() => {
+        /* Bounded lease expires even if storage is offline. */
+      });
     send({ type: "error", data: { code: "TURN_INTERRUPTED" } });
   } finally {
     res.end();

@@ -143,14 +143,24 @@ export function interpretTime(
   const future = t.match(
     /\b(tomorrow|kal|next weekend|this weekend|later tonight|later today|collect later|pickup later|schedule delivery|schedule for)\b/,
   )?.[0];
-  const urgent =
-    !noRush(t) &&
-    /\b(in a hurry|in a rush|time kam|abhi ke abhi|jaldi|asap)\b/.test(t);
-  const calm = noRush(t);
-  const clear =
-    /\b(?:no (?:delivery )?deadline|no time limit|time ka tension nahi|(?:remove|clear|drop) (?:my |the )?(?:delivery )?(?:deadline|time limit))\b/.test(
+  // A softer speed preference alone never revokes an arrival constraint.
+  const keep =
+    /\b(?:don't|do not|mat|never|keep|still|retain|must|hata(?:na)? nahi|nahi hata|nahi remove|remove nahi|no later|by \d|within \d)\b/.test(
       t,
-    ) && !/\b(?:don't|do not|mat|never)\b/.test(t);
+    );
+  const clear =
+    !keep &&
+    (/\b(?:no (?:delivery )?deadline|no time limit|time ka tension nahi|(?:remove|clear|drop|forget|lift) (?:my |the |that )?(?:delivery )?(?:deadline|time (?:limit|restriction))|(?:time (?:restriction|limit)|deadline) (?:hata|remove)|(?:delivery )?time (?:doesn't|does not) matter|kitna bhi (?:time|samay) lage chalega|late (?:aaye (?:toh? |bhi )*|bhi )?chaleg[ai]|ab jaldi ki zar(?:u|oo)rat nahi)\b/.test(
+      t,
+    ) ||
+      (/\bjaldi (?:bhi )?nahi\b/.test(t) &&
+        /\b(?:bas|only|just) (?:cheap\w*|price|sast[ai]|lowest price)\b/.test(
+          t,
+        )));
+  const calm = clear || noRush(t);
+  const urgent =
+    !calm &&
+    /\b(in a hurry|in a rush|time kam|abhi ke abhi|jaldi|asap)\b/.test(t);
   const timing: Timing = {
     ...prev,
     reference: now,

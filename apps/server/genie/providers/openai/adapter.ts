@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import OpenAI from "openai";
+
 import type { ResponseCreateParamsNonStreaming } from "openai/resources/responses/responses";
 import { db } from "@twiggy/database";
 import { Problem, timeout } from "../../state";
@@ -82,6 +82,7 @@ export function adapter({ ledger, run, mock, probe }: Options): Provider {
       };
       const timeline = usage.timeline;
       if (timeline) timeline.assemblyMs = performance.now() - start;
+      const { default: OpenAI } = await import("openai");
       const hold = await reserve(ledger, config, key, body, run).catch((e) => {
         throw e instanceof Problem ? e : new Problem("LEDGER_UNAVAILABLE");
       });

@@ -2,11 +2,7 @@ import { interpretReliably } from "./reliability";
 import { z } from "zod";
 import { frame } from "../intent";
 import { Problem, setting } from "../state";
-import {
-  GoogleGenAI,
-  FunctionCallingConfigMode,
-  ThinkingLevel,
-} from "@google/genai";
+
 import {
   allowed,
   deterministic,
@@ -50,6 +46,8 @@ export const gemini: Provider = {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) throw new Problem("KEY_MISSING");
     let retry: string | null = null;
+    const { GoogleGenAI, FunctionCallingConfigMode, ThinkingLevel } =
+      await import("@google/genai");
     const ai = new GoogleGenAI({
       apiKey,
       httpOptions: {

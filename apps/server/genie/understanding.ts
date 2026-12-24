@@ -6,6 +6,16 @@ import type { Category, Memory } from "./state";
 export function canonicalText(text: string) {
   return spokenNumbers(
     foodWords(normalize(text))
+      .replace(/जल्दी/g, " jaldi ")
+      .replace(/नहीं|नही/g, " nahi ")
+      .replace(/चाहिए|चाहिये/g, " chahiye ")
+      .replace(/बस/g, " bas ")
+      .replace(/सस्त[ाी]/g, " sasta ")
+      .replace(/समय सीमा/g, " time limit ")
+      .replace(/हटा दो/g, " hata do ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/\b(?:nahin|nhi)\b/g, "nahi")
       .replace(
         /^(?:(?:bhai|yaar) )?ek kaa?m kar(?:na)? (?=[a-z].*\b(?:add|dikha|bata|suggest|clear|hata)\b)/,
         "",
@@ -108,7 +118,7 @@ function spiceRange(input: string) {
   return { min, max, conflict: (min ?? 0) > (max ?? 5) };
 }
 export function noRush(t: string) {
-  return /\b(no rush|time ka tension nahi|take your time|jaldi nahi|jaldi (?:bhi )?nahi|(?:not|no need to be) (?:in a hurry|fast|quick)|(?:doesn't|does not) matter how long|delivery time (?:doesn't|does not) matter)\b/.test(
+  return /\b(jaldi ki zar(?:u|oo)rat nahi|speed (?:is )?less important|no rush|time ka tension nahi|take your time|jaldi nahi|jaldi (?:bhi )?nahi|(?:not|no need to be) (?:in a hurry|fast|quick)|(?:doesn't|does not) matter how long|delivery time (?:doesn't|does not) matter)\b/.test(
     t,
   );
 }
