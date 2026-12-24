@@ -764,6 +764,7 @@ export async function resolve(
   // source so two matching cart lines still require an explicit selection.
   if (
     repl &&
+    !/\bd\d{4}\b/i.test(t) &&
     local.adjust === "milder" &&
     /^(?:(?:something|anything|a|an|some) )?(?:a little |a bit )?(?:less spicy|milder|kam teekha)(?: one| option| alternative)?(?: please)?$/.test(
       repl.target,
